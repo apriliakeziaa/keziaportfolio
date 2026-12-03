@@ -602,6 +602,23 @@ footer{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;paddin
   });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') words.forEach(close); });
 
+  /* click anywhere — inside the black box or out of it — to close the open panel.
+     The only exceptions are things you actually press (filters, links, buttons,
+     the colour swatches) and a click that just finished selecting text. */
+  document.addEventListener('click', function(e){
+    var opened = document.querySelector('.word.open');
+    if (!opened) return;
+    var t = e.target;
+    if (!t || typeof t.closest !== 'function') return;
+    if (t.closest('a, button, input, textarea, select, label, summary')) return;
+    try { if (String(window.getSelection()).length) return; } catch(err){}
+    close(opened);
+    var box = opened.getBoundingClientRect();
+    if (box.top < 0 || box.bottom > window.innerHeight){
+      opened.scrollIntoView({ block:'center', behavior: reduce ? 'auto' : 'smooth' });
+    }
+  });
+
   /* ---- work filter ---- */
   var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
   var cases = Array.prototype.slice.call(document.querySelectorAll('.case'));
