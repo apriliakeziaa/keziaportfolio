@@ -15,18 +15,20 @@
   --soft:rgba(11,12,12,.62);
   --rule:rgba(11,12,12,.22);
   --veil:rgba(11,12,12,.07);
+  --band:#FFFBF1;
   --font-d:'Outfit','Futura','Avenir Next',Helvetica,Arial,sans-serif;
   --font-m:'DM Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
   --ease:cubic-bezier(.76,0,.24,1);
   color-scheme:light;
 }
-:root[data-palette="lime"]{--bright:#D6F24B;--on-ink:#D6F24B}
-:root[data-palette="aqua"]{--bright:#45E0DC;--on-ink:#45E0DC}
-:root[data-palette="tangerine"]{--bright:#FF8A4C;--on-ink:#FF8A4C}
-:root[data-palette="blossom"]{--bright:#FFA3CE;--on-ink:#FFA3CE}
+:root[data-palette="lime"]{--bright:#D6F24B;--on-ink:#D6F24B;--band:#F9FDE8}
+:root[data-palette="aqua"]{--bright:#45E0DC;--on-ink:#45E0DC;--band:#EBFBFA}
+:root[data-palette="tangerine"]{--bright:#FF8A4C;--on-ink:#FF8A4C;--band:#FFF1E8}
+:root[data-palette="blossom"]{--bright:#FFA3CE;--on-ink:#FFA3CE;--band:#FFF1F7}
 :root[data-palette="night"]{
   --bright:#121313;--ink:#F2EDDC;--on-ink:#121313;
   --soft:rgba(242,237,220,.62);--rule:rgba(242,237,220,.26);--veil:rgba(242,237,220,.08);
+  --band:#23251F;
   color-scheme:dark;
 }
 
@@ -99,7 +101,18 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:60;background:va
 /* ---------- the three words ---------- */
 .words{display:flex;flex-direction:column;gap:.1em;font-size:clamp(2.5rem,13vw,6.5rem);padding-block:clamp(1rem,4vw,2.5rem) clamp(3rem,8vw,6rem)}
 .word{position:relative;display:flex;align-items:center;justify-content:center;line-height:1}
-.w{font-weight:900;letter-spacing:-.05em;line-height:.9;white-space:nowrap;transition:font-size .62s var(--ease),opacity .4s ease}
+.word[data-word="about"]{order:1}
+.word[data-word="work"]{order:2}
+.word[data-word="contact"]{order:3}
+/* a full-bleed band sweeps in behind the word you're pointing at */
+.word::before{
+  content:"";position:absolute;z-index:0;pointer-events:none;
+  left:50%;transform:translateX(-50%);width:100vw;top:-.05em;bottom:-.05em;
+  background:var(--band);opacity:0;transition:opacity .3s ease;
+}
+@media (hover:hover){ .word:hover::before{opacity:1} }
+.word.open::before{opacity:0}
+.w{position:relative;z-index:1;font-weight:900;letter-spacing:-.05em;line-height:.9;white-space:nowrap;transition:font-size .62s var(--ease),opacity .4s ease}
 .word.open .w{font-size:.3em;opacity:.55}
 .hit{position:absolute;inset:0;z-index:3;background:none;border:0;padding:0;cursor:pointer;color:inherit}
 .o{
@@ -233,14 +246,14 @@ footer{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;paddin
 
   <section class="hero">
   <div>
-    <h1 class="name right"><span class="l"><span class="lr" style="--i:0"><span class="lh">K</span></span></span><span class="l"><span class="lr" style="--i:1"><span class="lh">E</span></span></span><span class="l"><span class="lr" style="--i:2"><span class="lh">Z</span></span></span><span class="l"><span class="lr" style="--i:3"><span class="lh">I</span></span></span><span class="l"><span class="lr" style="--i:4"><span class="lh">A</span></span></span></h1>
+    <h1 class="name left"><span class="l"><span class="lr" style="--i:0"><span class="lh">K</span></span></span><span class="l"><span class="lr" style="--i:1"><span class="lh">E</span></span></span><span class="l"><span class="lr" style="--i:2"><span class="lh">Z</span></span></span><span class="l"><span class="lr" style="--i:3"><span class="lh">I</span></span></span><span class="l"><span class="lr" style="--i:4"><span class="lh">A</span></span></span></h1>
     <div class="mq" aria-hidden="true">
       <div class="mq-track">
         <span>SQL</span><span>&bull;</span><span>MODEL EVALUATION</span><span>&bull;</span><span>POWER BI</span><span>&bull;</span><span>FRAUD ANALYTICS</span><span>&bull;</span><span>PYTHON</span><span>&bull;</span><span>FORECASTING</span><span>&bull;</span><span>POSTGRESQL</span><span>&bull;</span><span>MARKET INTELLIGENCE</span><span>&bull;</span><span>ECONOMETRICS</span><span>&bull;</span><span>TABLEAU</span><span>&bull;</span>
         <span>SQL</span><span>&bull;</span><span>MODEL EVALUATION</span><span>&bull;</span><span>POWER BI</span><span>&bull;</span><span>FRAUD ANALYTICS</span><span>&bull;</span><span>PYTHON</span><span>&bull;</span><span>FORECASTING</span><span>&bull;</span><span>POSTGRESQL</span><span>&bull;</span><span>MARKET INTELLIGENCE</span><span>&bull;</span><span>ECONOMETRICS</span><span>&bull;</span><span>TABLEAU</span><span>&bull;</span>
       </div>
     </div>
-    <span class="name left"><span class="l"><span class="lr" style="--i:5"><span class="lh">A</span></span></span><span class="l"><span class="lr" style="--i:6"><span class="lh">P</span></span></span><span class="l"><span class="lr" style="--i:7"><span class="lh">R</span></span></span><span class="l"><span class="lr" style="--i:8"><span class="lh">I</span></span></span><span class="l"><span class="lr" style="--i:9"><span class="lh">L</span></span></span><span class="l"><span class="lr" style="--i:10"><span class="lh">I</span></span></span><span class="l"><span class="lr" style="--i:11"><span class="lh">A</span></span></span></span>
+    <span class="name right"><span class="l"><span class="lr" style="--i:5"><span class="lh">A</span></span></span><span class="l"><span class="lr" style="--i:6"><span class="lh">P</span></span></span><span class="l"><span class="lr" style="--i:7"><span class="lh">R</span></span></span><span class="l"><span class="lr" style="--i:8"><span class="lh">I</span></span></span><span class="l"><span class="lr" style="--i:9"><span class="lh">L</span></span></span><span class="l"><span class="lr" style="--i:10"><span class="lh">I</span></span></span><span class="l"><span class="lr" style="--i:11"><span class="lh">A</span></span></span></span>
   </div>
     <button class="chev" type="button" id="scroll-cue" aria-label="Scroll to sections">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
@@ -543,6 +556,13 @@ footer{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;paddin
   });
 
   /* ---- the expanding O ---- */
+  /* match the markup to the order on screen, so tabbing follows what you see */
+  var strip = document.querySelector('.words');
+  ['about','work','contact'].forEach(function(n){
+    var el = strip.querySelector('.word[data-word="' + n + '"]');
+    if (el) strip.appendChild(el);
+  });
+
   var words = Array.prototype.slice.call(document.querySelectorAll('.word'));
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
